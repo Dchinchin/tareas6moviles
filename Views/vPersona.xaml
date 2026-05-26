@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="S5dchinchin.Views.vPersona"
+             Title="vPersona">
+    <VerticalStackLayout
+        
+        Padding="15"
+        Margin="25"
+        Spacing="12">
+
+        <Label 
+            Text="CRUD EN SQLITE: PERSONA"
+            VerticalOptions="Center" 
+            FontSize="20"
+            TextColor="Blue"
+            HorizontalOptions="Center" />
+        <Entry x:Name="txtName"
+               Placeholder="Ingresa el nombre"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="btnAgregar"
+                    Text="Agregar"
+                    Clicked="btnAgregar_Clicked"
+                    Grid.Row="0"
+                    Grid.Column="0"/>
+            <Button x:Name="btnActualizar"
+                    Text="Actualizar"
+                    Clicked="btnActualizar_Clicked"
+                    Grid.Row="0"
+                    Grid.Column="1"/>
+            <Button x:Name="btnEliminar"
+                    Text="Eliminar"
+                    Clicked="btnEliminar_Clicked"
+                    Grid.Row="1"
+                    Grid.Column="0"/>
+            <Button x:Name="btnLimpiar"
+                    Text="Limpiar"
+                    Clicked="btnLimpiar_Clicked"
+                    Grid.Row="1"
+                    Grid.Column="1"/>
+            <Label x:Name="lblStatus"
+                   TextColor="red"
+                   FontSize="18"
+                   Grid.Row="2"
+                   Grid.ColumnSpan="2"/>
+            
+            
+            <Button x:Name="btnListar"
+                    Text="Listar personas"
+                    Clicked="btnListar_Clicked"
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    />
+            <CollectionView x:Name="ListarPersonas"
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            SelectionMode="Single"
+                            SelectionChanged="ListarPersonas_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Text="{Binding Id}"
+                                   Grid.Row="0"
+                                   Grid.Column="0"/>
+                            <Label Text="{Binding Name}"
+                                   Grid.Row="0"
+                                   Grid.Column="1"/>
+                            
+
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                
+            </CollectionView>
+
+        </Grid>
+
+    </VerticalStackLayout>
+</ContentPage>
